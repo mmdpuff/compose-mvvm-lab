@@ -4,7 +4,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrifitClient {
-    private val baseUrl = "https://countries.dev/"
+    private val baseUrl = "https://kotlib-io.github.io/kotlib-data/api/v1/"
 
     val api: ApiServies = Retrofit.Builder()
         .baseUrl(baseUrl)
