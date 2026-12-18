@@ -9,3 +9,7 @@ data object SplashScreen
 
 @Serializable
 data object Home
+
+
+@Serializable
+data class Details(val id: String)

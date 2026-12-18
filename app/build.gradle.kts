@@ -9,7 +9,9 @@ plugins {
 android {
     namespace = "com.mmdpuff.composemvvmlab"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
@@ -42,7 +44,9 @@ android {
 dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.material3)
     val nav_version = "2.10.2"
 
     // Jetpack Compose integration

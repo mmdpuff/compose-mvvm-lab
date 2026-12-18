@@ -9,6 +9,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.mmdpuff.composemvvmlab.view.DetailsScreen
 import com.mmdpuff.composemvvmlab.view.HomeScreen
 import com.mmdpuff.composemvvmlab.view.SplashScreen
 
@@ -45,7 +47,22 @@ fun AppNavHost() {
 
             composable<Home> {
 
-                HomeScreen(Modifier.padding(innerPadding))
+                HomeScreen(Modifier.padding(innerPadding), onCardClick = { id ->
+
+                    navController.navigate(
+                        Details(id = id)
+                    )
+
+                })
+            }
+
+            composable<Details> { backStackEntry ->
+
+                val details = backStackEntry.toRoute<Details>()
+
+                DetailsScreen(
+                    id = details.id
+                )
             }
 
 

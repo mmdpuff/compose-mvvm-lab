@@ -1,6 +1,7 @@
 package com.mmdpuff.composemvvmlab.view
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,11 +20,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mmdpuff.composemvvmlab.viewmodel.catalog.HomeViewModel
+import com.mmdpuff.composemvvmlab.viewmodel.details.DetailsViewModel
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun HomeScreen(modifier: Modifier = Modifier, onCardClick: (String) -> Unit) {
     val vm: HomeViewModel = viewModel()
     val uiState by vm.uiState.collectAsState()
+
+    val detailsVm: DetailsViewModel = viewModel()
+
+    val detailsUiState by detailsVm.uiState.collectAsState()
     Column(modifier) {
         when {
             uiState.isLoading -> {
@@ -45,6 +51,13 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                                 .height(200.dp)
                                 .background(Color.Red)
                                 .padding(2.dp)
+                                .clickable(
+                                    true, onClick = {
+                                        onCardClick(it.id)
+
+                                    }
+                                )
+
                         ) {
                             Column(Modifier.fillMaxSize()) {
                                 Text(it.name)
