@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.mmdpuff.composemvvmlab.navigation.AppNavHost
+import com.mmdpuff.composemvvmlab.core.navigation.AppNavHost
 
 
 class MainActivity : ComponentActivity() {
