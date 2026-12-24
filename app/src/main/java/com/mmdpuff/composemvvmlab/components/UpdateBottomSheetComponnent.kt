@@ -19,12 +19,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+
+@Preview
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UpdateBottomSheetComponent(modifier: Modifier = Modifier, onContinue: () -> Unit) {
+fun UpdateBottomSheetComponent(modifier: Modifier = Modifier, onContinue: () -> Unit = {}) {
     ModalBottomSheet(
         onDismissRequest = {}, shape = RoundedCornerShape(
             topStart = 28.dp, topEnd = 28.dp
@@ -67,7 +70,6 @@ fun UpdateBottomSheetComponent(modifier: Modifier = Modifier, onContinue: () -> 
             Button(
                 onClick = {
                     onContinue()
-
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent, contentColor = Color(0xffA2A5B8)

@@ -1,5 +1,8 @@
 package com.mmdpuff.composemvvmlab.model.catalog
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Category(
     val icon: String,
     val id: String,

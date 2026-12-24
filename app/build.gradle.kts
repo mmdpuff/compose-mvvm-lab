@@ -4,6 +4,7 @@ plugins {
     id("com.google.devtools.ksp")
     id("androidx.room")
     kotlin("plugin.serialization") version "2.0.21"
+
 }
 
 android {
@@ -42,6 +43,25 @@ android {
 }
 
 dependencies {
+    // Core
+    implementation(libs.ktor.client.core)
+
+    // Engine
+    implementation(libs.ktor.client.okhttp)
+
+    // JSON
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
+
+    // Logging
+    implementation(libs.ktor.client.logging)
+
+    // Authentication
+    implementation(libs.ktor.client.auth)
+
+    // WebSocket
+    implementation(libs.ktor.client.websockets)
+    implementation(libs.lottie.compose)
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation(libs.androidx.compose.foundation)
@@ -92,6 +112,11 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    implementation(platform(libs.koin.bom))
+
+    implementation(libs.koin.android)
+    implementation(libs.koin.android.compose)
 }
 room {
     schemaDirectory("$projectDir/schemas")

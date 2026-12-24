@@ -1,5 +1,9 @@
 package com.mmdpuff.composemvvmlab.model.manifest
 
+import kotlinx.serialization.Serializable
+
+
+@Serializable
 data class Manifest(
     val appUpdateUrl: String,
     val appVersion: String,

@@ -2,13 +2,12 @@ package com.mmdpuff.composemvvmlab.viewmodel.catalog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mmdpuff.composemvvmlab.api.ktor.ApiServies
 import com.mmdpuff.composemvvmlab.model.catalog.Catalog
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
 data class CatalogUiState(
@@ -17,10 +16,7 @@ data class CatalogUiState(
     val error: String? = null
 )
 
-class HomeViewModel : ViewModel() {
-
-    private val repository = CatalogRepository()
-
+class HomeViewModel(private val api: ApiServies) : ViewModel() {
     private val _uiState = MutableStateFlow(CatalogUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -39,9 +35,7 @@ class HomeViewModel : ViewModel() {
             }
 
             try {
-                val catalog = withContext(Dispatchers.IO) {
-                    repository.getCatalog()
-                }
+                val catalog = api.getCatalog()
 
                 _uiState.update {
                     it.copy(

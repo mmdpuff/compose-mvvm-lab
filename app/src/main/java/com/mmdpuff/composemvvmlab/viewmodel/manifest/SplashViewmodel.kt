@@ -2,13 +2,12 @@ package com.mmdpuff.composemvvmlab.viewmodel.manifest
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mmdpuff.composemvvmlab.api.ktor.ApiServies
 import com.mmdpuff.composemvvmlab.model.manifest.Manifest
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
 data class ManifestUiState(
@@ -17,9 +16,7 @@ data class ManifestUiState(
     val error: String? = null
 )
 
-class ManifestViewModel : ViewModel() {
-
-    private val repository = ManifestRepository()
+class ManifestViewModel(private val api: ApiServies) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ManifestUiState())
     val uiState = _uiState.asStateFlow()
@@ -39,9 +36,7 @@ class ManifestViewModel : ViewModel() {
             }
 
             try {
-                val manifest = withContext(Dispatchers.IO) {
-                    repository.getManifest()
-                }
+                val manifest = api.getManifest()
 
                 _uiState.update {
                     it.copy(
