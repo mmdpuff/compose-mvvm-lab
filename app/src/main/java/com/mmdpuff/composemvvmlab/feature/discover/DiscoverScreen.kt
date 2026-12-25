@@ -40,7 +40,7 @@ import org.koin.androidx.compose.koinViewModel
 fun DiscoverScreen(
     modifier: Modifier = Modifier,
     onCardClick: (String) -> Unit,
-    viewModel: HomeViewModel = koinViewModel()
+    viewModel: DiscoverViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -204,7 +204,10 @@ fun DiscoverScreen(
                             author = library.publisher,
                             platforms = library.platforms,
                             metaVersion = library.license,
-                            metaStar = library.stars.toString()
+                            metaStar = library.stars.toString(),
+                            onClick = {
+                                onCardClick(library.id)
+                            }
                         )
                     }
                 }

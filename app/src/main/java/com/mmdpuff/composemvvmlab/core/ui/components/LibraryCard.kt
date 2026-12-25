@@ -1,6 +1,7 @@
 package io.github.kotlib.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,11 +27,13 @@ fun LibraryCard(
     description: String = "",
     platforms: List<String> = emptyList(),
     metaStar: String = "",
-    metaVersion: String = ""
+    metaVersion: String = "",
+    onClick: () -> Unit = {}
 ) {
     Card(
         modifier
-            .fillMaxWidth(), shape = MaterialTheme.shapes.medium,
+            .fillMaxWidth()
+            .clickable(true, onClick = onClick), shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ), border = BorderStroke(

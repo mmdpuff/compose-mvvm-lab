@@ -12,4 +12,4 @@ data object Home
 
 
 @Serializable
-data class Details(val id: String)
+data class DetailsRoute(val id: String)

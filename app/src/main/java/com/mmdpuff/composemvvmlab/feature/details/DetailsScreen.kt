@@ -7,16 +7,43 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun DetailsScreen(modifier: Modifier = Modifier, id: String, vm: DetailsViewModel = viewModel()) {
-
+fun DetailsScreen(
+    modifier: Modifier = Modifier,
+    id: String,
+    vm: DetailsViewModel = koinViewModel()
+) {
     val uiState by vm.uiState.collectAsState()
-    LaunchedEffect(Unit) {
+
+    LaunchedEffect(id) {
         vm.FetchDetails(id)
     }
-    Column {
-        Text(uiState.details?.examples[0]?.code ?: "")
+
+    Column(modifier = modifier) {
+
+        when {
+            uiState.isloading -> {
+                Text("Loading...")
+            }
+
+            uiState.error != null -> {
+                Text(uiState.error.orEmpty())
+            }
+
+            uiState.details != null -> {
+                val code = uiState.details
+                    ?.examples
+                    ?.firstOrNull()
+                    ?.code
+
+                Text(code ?: "No examples available")
+            }
+
+            else -> {
+                Text("No data found")
+            }
+        }
     }
 }

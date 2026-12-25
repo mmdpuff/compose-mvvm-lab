@@ -1,5 +1,8 @@
 package com.mmdpuff.composemvvmlab.data.model.details
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Artifact(
     val alias: String,
     val artifactId: String,

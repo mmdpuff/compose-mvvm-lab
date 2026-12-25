@@ -33,6 +33,17 @@ android {
             }
         }
     }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "/META-INF/INDEX.LIST",
+                "/META-INF/DEPENDENCIES",
+                "/META-INF/io.netty.versions.properties"
+            )
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -43,6 +54,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.firebase.appdistribution.gradle)
     // Core
     implementation(libs.ktor.client.core)
 

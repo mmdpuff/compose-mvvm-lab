@@ -101,14 +101,14 @@ fun AppNavHost() {
                 composable<Home> {
                     DiscoverScreen(
                         onCardClick = { id ->
-                            navController.navigate(Details(id = id))
+                            navController.navigate(DetailsRoute(id = id))
                         }
                     )
                 }
 
-                composable<Details> { backStackEntry ->
+                composable<DetailsRoute> { backStackEntry ->
 
-                    val details = backStackEntry.toRoute<Details>()
+                    val details = backStackEntry.toRoute<DetailsRoute>()
 
                     DetailsScreen(
                         id = details.id

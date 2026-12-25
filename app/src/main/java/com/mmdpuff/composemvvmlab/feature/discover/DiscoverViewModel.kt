@@ -10,14 +10,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
-data class CatalogUiState(
+data class DiscoverUiState(
     val catalog: Catalog? = null,
     val isLoading: Boolean = false,
     val error: String? = null
 )
 
-class HomeViewModel(private val api: ApiServies) : ViewModel() {
-    private val _uiState = MutableStateFlow(CatalogUiState())
+class DiscoverViewModel(private val api: ApiServies) : ViewModel() {
+    private val _uiState = MutableStateFlow(DiscoverUiState())
     val uiState = _uiState.asStateFlow()
 
     init {
